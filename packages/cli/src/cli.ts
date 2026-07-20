@@ -15,15 +15,18 @@ const PITCH = [
  * Build and run the create-loop CLI.
  *
  * @param argv Full process argv (`[node, script, ...args]`).
+ * @param opts.name Command name shown in help/usage (varies by entry point:
+ *   `create-loop-env` for the launcher, `createloop` for `npx @createloop/cli`).
  */
-export function run(argv: string[] = process.argv): void {
+export function run(argv: string[] = process.argv, opts: { name?: string } = {}): void {
+  const name = opts.name ?? 'create-loop-env';
   const program = new Command();
 
   program
-    .name('create-loop')
+    .name(name)
     .description('Reusable AI coding loop templates for autonomous coding agents')
     .version(VERSION, '-v, --version', 'print the create-loop version')
-    .showHelpAfterError(pc.dim('(run `create-loop --help` for usage)'));
+    .showHelpAfterError(pc.dim(`(run \`${name} --help\` for usage)`));
 
   program
     .command('doctor')
@@ -42,8 +45,8 @@ export function run(argv: string[] = process.argv): void {
     console.log();
     program.outputHelp();
     console.log();
-    console.log(pc.dim('  Check your setup:  ') + pc.bold('create-loop doctor'));
-    console.log(pc.dim('  Browse templates:  ') + pc.bold('create-loop list'));
+    console.log(pc.dim('  Check your setup:  ') + pc.bold(`${name} doctor`));
+    console.log(pc.dim('  Browse templates:  ') + pc.bold(`${name} list`));
     console.log(pc.dim('  Learn more:        ') + pc.underline('https://createloop.dev'));
     console.log();
   });

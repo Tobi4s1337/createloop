@@ -3,10 +3,10 @@
 **Reusable AI coding loop templates — skills, MCPs, and tooling pre-configured for autonomous coding agents.**
 
 ```bash
-npm create loop
+npm create loop-env
 ```
 
-[createloop.dev](https://createloop.dev) · [npm](https://www.npmjs.com/package/create-loop) · MIT
+[createloop.dev](https://createloop.dev) · [npm](https://www.npmjs.com/package/create-loop-env) · MIT
 
 ---
 
@@ -23,23 +23,28 @@ reusable, battle-tested stack template that already wires up:
 - **`CLAUDE.md`** — project instructions tuned for the stack
 - **Permissions** — a sensible allowlist so the agent moves fast without footguns
 
-The goal: `npm create loop`, pick a stack, and hand an agent a repo it can
+The goal: `npm create loop-env`, pick a stack, and hand an agent a repo it can
 actually loop in — from the first prompt.
+
+> **A note on the name:** the bare `create-loop` package name is blocked on npm
+> (too similar to an unrelated existing package), so the launcher ships as
+> **`create-loop-env`** → `npm create loop-env`. The logic lives in
+> [`@createloop/cli`](https://www.npmjs.com/package/@createloop/cli).
 
 ## Quick start
 
 ```bash
 # Scaffold a loop environment (interactive — template registry launching soon)
-npm create loop
+npm create loop-env
 
 # Check that your machine is ready to run an AI coding loop
-npm create loop@latest -- doctor
+npm create loop-env@latest -- doctor
 
 # See the planned stack templates
-npm create loop@latest -- list
+npm create loop-env@latest -- list
 ```
 
-Or install the CLI directly:
+Or use the CLI directly:
 
 ```bash
 npx @createloop/cli doctor
@@ -47,11 +52,11 @@ npx @createloop/cli doctor
 
 ## Commands (v0.0.1)
 
-| Command             | What it does                                                                    |
-| ------------------- | ------------------------------------------------------------------------------- |
-| `create-loop`       | Show the project pitch + help.                                                  |
-| `create-loop doctor`| Check your environment (node, npm, git, Claude Code, gh auth) with fix hints.   |
-| `create-loop list`  | List available and planned stack templates.                                     |
+| Command                    | What it does                                                                  |
+| -------------------------- | ----------------------------------------------------------------------------- |
+| `create-loop-env`          | Show the project pitch + help.                                                |
+| `create-loop-env doctor`   | Check your environment (node, npm, git, Claude Code, gh auth) with fix hints. |
+| `create-loop-env list`     | List available and planned stack templates.                                   |
 
 ## Planned templates
 
@@ -79,10 +84,10 @@ authoring spec, or open an issue with the stack you'd like to see.
 
 This repo is a pnpm monorepo:
 
-| Package                                          | Description                                    |
-| ------------------------------------------------ | ---------------------------------------------- |
-| [`create-loop`](./packages/create-loop)          | Thin launcher — what `npm create loop` runs.   |
-| [`@createloop/cli`](./packages/cli)              | The CLI logic (`doctor`, `list`, and beyond).  |
+| Package                                                                     | Description                                       |
+| --------------------------------------------------------------------------- | ------------------------------------------------- |
+| [`create-loop-env`](./packages/create-loop-env)                             | Thin launcher — what `npm create loop-env` runs.  |
+| [`@createloop/cli`](./packages/cli)                                         | The CLI logic (`doctor`, `list`, and beyond).     |
 
 ## Development
 

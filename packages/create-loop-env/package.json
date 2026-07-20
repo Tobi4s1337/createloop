@@ -1,7 +1,7 @@
 {
-  "name": "create-loop",
+  "name": "create-loop-env",
   "version": "0.0.1",
-  "description": "Set up a complete AI coding loop environment — run `npm create loop`. Thin launcher for @createloop/cli.",
+  "description": "Set up a complete AI coding loop environment — run `npm create loop-env`. Thin launcher for @createloop/cli.",
   "keywords": [
     "claude-code",
     "ai-agents",
@@ -14,7 +14,7 @@
   "repository": {
     "type": "git",
     "url": "git+https://github.com/Tobi4s1337/createloop.git",
-    "directory": "packages/create-loop"
+    "directory": "packages/create-loop-env"
   },
   "bugs": {
     "url": "https://github.com/Tobi4s1337/createloop/issues"
@@ -25,7 +25,7 @@
     "node": ">=18"
   },
   "bin": {
-    "create-loop": "./bin/create-loop.mjs"
+    "create-loop-env": "./bin/create-loop-env.mjs"
   },
   "files": [
     "bin",
