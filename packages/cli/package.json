@@ -1,0 +1,55 @@
+{
+  "name": "@createloop/cli",
+  "version": "0.0.1",
+  "description": "Reusable AI coding loop templates — skills, MCPs, and tooling pre-configured for autonomous coding agents like Claude Code.",
+  "keywords": [
+    "claude-code",
+    "ai-agents",
+    "mcp",
+    "agent-skills",
+    "scaffolding",
+    "templates"
+  ],
+  "homepage": "https://createloop.dev",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Tobi4s1337/createloop.git",
+    "directory": "packages/cli"
+  },
+  "bugs": {
+    "url": "https://github.com/Tobi4s1337/createloop/issues"
+  },
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=18"
+  },
+  "bin": {
+    "createloop": "./dist/bin.js"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "prepublishOnly": "npm run build"
+  },
+  "dependencies": {
+    "commander": "^12.1.0",
+    "picocolors": "^1.1.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.2"
+  }
+}
